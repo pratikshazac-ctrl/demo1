@@ -1,0 +1,117 @@
+import { GraduationCap, Award, Briefcase } from "lucide-react";
+import profileImage from "@/assets/pratiksha-profile.jpg";
+
+const About = () => {
+  const certifications = [
+    {
+      title: "Industrial Based Embedded System with AI & IoT",
+      organization: "NISC, Chennai",
+      duration: "15 days",
+    },
+    {
+      title: "Software Development Internship",
+      organization: "DLK Software Solutions, Chennai",
+      duration: "15 days",
+    },
+    {
+      title: "Electronics Engineering Internship",
+      organization: "Manatec Electronics Pvt. Ltd., Puducherry",
+      duration: "30 days",
+    },
+    {
+      title: "Enhancing Soft Skills and Personality",
+      organization: "NPTEL Certification",
+      duration: "Completed",
+    },
+    {
+      title: "Introduction to Cognitive Psychology",
+      organization: "NPTEL Certification",
+      duration: "Completed",
+    },
+  ];
+
+  return (
+    <section id="about" className="section-padding bg-muted/30">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-4">About Me</h2>
+          <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
+          <div className="animate-slide-in">
+            <img
+              src={profileImage}
+              alt="Pratiksha R"
+              className="rounded-2xl shadow-lg w-full max-w-md mx-auto"
+            />
+          </div>
+
+          <div className="space-y-6 animate-fade-in">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              I'm a creative and forward-thinking individual passionate about design, technology, 
+              and business. Currently pursuing my <span className="font-semibold text-foreground">B.Tech in Electronics 
+              and Communication Engineering</span> at Puducherry Technological University (Class of 2025), 
+              I'm exploring the intersection of innovation and aesthetics.
+            </p>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              With interests spanning from interior design to cloud computing and entrepreneurship, 
+              I aim to blend creativity with technology to build meaningful experiences and spaces.
+            </p>
+
+            <div className="elegant-card mt-8">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-accent rounded-lg">
+                  <GraduationCap className="h-6 w-6 text-foreground" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-semibold text-lg mb-1">Education</h3>
+                  <p className="text-muted-foreground">
+                    B.Tech in Electronics and Communication Engineering
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Puducherry Technological University, Puducherry, India (2025)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="animate-fade-in">
+          <h3 className="text-2xl font-heading font-bold mb-8 text-center">
+            Certifications & Experience
+          </h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {certifications.map((cert, index) => (
+              <div
+                key={index}
+                className="elegant-card hover-lift"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="flex items-start gap-3 mb-3">
+                  <div className="p-2 bg-accent rounded-lg">
+                    {index < 3 ? (
+                      <Briefcase className="h-5 w-5 text-foreground" />
+                    ) : (
+                      <Award className="h-5 w-5 text-foreground" />
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-sm leading-tight mb-2">
+                      {cert.title}
+                    </h4>
+                    <p className="text-xs text-muted-foreground">{cert.organization}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{cert.duration}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
